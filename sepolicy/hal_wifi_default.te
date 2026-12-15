@@ -1,0 +1,4 @@
+# The Broadcom Wi-Fi HAL looks for Samsung's driver version file in /data
+# and searches /efs. Neither is needed; /efs holds the IMEI, keep it closed.
+dontaudit hal_wifi_default wifi_data_file:file read;
+dontaudit hal_wifi_default efs_file:dir search;

@@ -1,0 +1,4 @@
+allow zygote self:capability sys_nice;
+
+allow zygote debugfs_trace_marker:file { getattr open write };
+allow zygote proc_cmdline:file r_file_perms;

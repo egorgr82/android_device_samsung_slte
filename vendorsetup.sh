@@ -1,0 +1,2 @@
+add_lunch_combo lineage_slte-eng
+add_lunch_combo lineage_slte-userdebug

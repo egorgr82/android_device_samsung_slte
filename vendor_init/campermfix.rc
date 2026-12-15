@@ -1,0 +1,2 @@
+on property:sys.boot_completed=1
+    exec - root root -- /system/bin/sh -c "chmod 666 /dev/video* /dev/v4l-subdev* /dev/media*"

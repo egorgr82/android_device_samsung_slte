@@ -1,0 +1,57 @@
+# Allow additiional efs access
+allow rild bin_nv_data_efs_file:file create_file_perms;
+allow rild imei_efs_file:dir r_dir_perms;
+allow rild imei_efs_file:file r_file_perms;
+allow rild app_efs_file:dir r_dir_perms;
+allow rild app_efs_file:file r_file_perms;
+
+# /dev/mbin0
+allow rild block_device:dir r_dir_perms;
+allow rild emmcblk_device:blk_file r_file_perms;
+
+# /dev/umts_boot0, /dev/umts_ipc0
+allow rild mif_device:chr_file rw_file_perms;
+
+# /sys/devices/virtual/misc/multipdp/waketime
+allow rild sysfs_multipdp_writable:file rw_file_perms;
+
+# /proc/sys/net/ipv6/conf/*/accept_ra_defrtr
+allow rild proc_net:file rw_file_perms;
+
+allow rild gpsd:dir r_dir_perms;
+allow rild gpsd:file r_file_perms;
+
+# rild reads /proc/pid/cmdline of mediaserver
+allow rild mediaserver:dir { open read search getattr };
+allow rild mediaserver:file { open read getattr };
+
+# /data/misc/radio/*
+allow rild radio_data_file:dir rw_dir_perms;
+allow rild radio_data_file:file create_file_perms;
+
+allow rild radio_data_file:lnk_file read;
+
+allow rild audioserver:dir search;
+allow rild audioserver:file { getattr open read };
+
+# Kernel module autoload check on network ioctls; this kernel has no modules
+dontaudit rild self:capability sys_module;
+# /sys/devices/virtual/sec/sec_key/hall_irq_ctrl
+allow rild sysfs_sec_key:file w_file_perms;
+# /data/data/com.android.providers.telephony/databases (symlink, init.baseband.rc)
+allow rild system_data_file:lnk_file read;
+
+# /efs/nv_data.bin, /efs/.nv_state (radio 0600/0700) and the telephony
+# provider data dir (radio 0700), opened as root like on the stock firmware
+allow rild self:capability fowner;
+
+# Keep AT_SECURE off on the init -> rild transition, otherwise the linker
+# drops LD_PRELOAD (libk3gril_preload, see libshims/k3gril_preload.c) and
+# libsec-ril deadlocks before the modem is opened.
+allow init rild:process noatsecure;
+dontaudit rild gpsd_exec:file getattr;
+
+# libsec-ril looks for Samsung's operator name databases (opname.db,
+# nwk_info.db) in the stock telephony provider's private directory; they do
+# not exist on LineageOS and the RIL works without them
+dontaudit rild self:capability { dac_override dac_read_search };

@@ -1,0 +1,72 @@
+on init
+    mkdir /efs 0771 radio system
+    symlink /dev/block/platform/15540000.dwmmc0/by-name/RADIO /dev/mbin0
+    restorecon /dev/mbin0
+    symlink /sys/devices/15510000.usb/ehci_power /dev/ehci_power
+    # written by cbd as uid radio (it used dac_override, a neverallow on Pie)
+    chown root radio /sys/devices/15510000.usb/ehci_power
+    symlink /sys/devices/10f24000.mipi-lli /dev/mipi-lli
+
+on fs
+    chown radio system /efs
+    chmod 0771 /efs
+    # rild and cbd run as root in group radio: give the group the access they
+    # used to get through dac_override (neverallow on Pie)
+    chmod 0770 /efs/nv_data.bin
+    chmod 0770 /efs/nv_data.bin.md5
+    chmod 0660 /efs/.nv_state
+
+    chown radio radio /sys/devices/virtual/misc/multipdp/waketime
+    chmod 0660 /sys/devices/virtual/misc/umts_dm0/dm_state
+    chown radio system /sys/devices/virtual/misc/umts_dm0/dm_state
+	
+# Parse hardware revision (needs to happen before cbd starts)
+service modemloader /system/bin/modemloader
+    class core
+    oneshot
+		
+service cpboot-daemon /system/bin/cbd -d -t xmm72xx_lli -b l -m l -p 13
+    class main
+    user root
+    group radio cache inet misc audio sdcard_rw log sdcard_r shell
+    disabled
+
+service ril-daemon /vendor/bin/hw/rild
+    class main
+    socket rild stream 660 root radio
+    socket sap_uim_socket1 stream 660 bluetooth bluetooth
+    socket rild-debug stream 660 radio system
+    user root
+    group radio cache inet misc audio sdcard_r sdcard_rw diag log readproc wakelock
+    # libsec-ril deadlocks on Pie without it, see libshims/k3gril_preload.c
+    setenv LD_PRELOAD /system/lib/libk3gril_preload.so
+    disabled
+    onrestart restart cpboot-daemon
+
+on property:ro.modemloader.done=1
+    start cpboot-daemon
+    start ril-daemon
+
+on property:persist.sys.cpboot=disable
+    stop ril-daemon
+    stop cpboot-daemon
+
+# Modem Logging daemon
+#service ML-daemon /system/bin/mlexe
+#    class main
+#    user root
+# group system radio inet net_raw
+
+on post-fs-data
+    # Remove symlinks to avoid issues with migrate after nandroid restores
+    # Will be recreated at end of boot
+    rm /data/data/com.android.providers.telephony/databases
+    rm /data/data/com.android.providers.telephony/shared_prefs
+
+    # Symlink directories to access telephony.db and preferred-apn.xml required by cbd
+    symlink /data/user_de/0/com.android.providers.telephony/databases /data/data/com.android.providers.telephony/databases
+    symlink /data/user_de/0/com.android.providers.telephony/shared_prefs /data/data/com.android.providers.telephony/shared_prefs
+
+    # restart RIL <--> modem stack to account for new locations
+    restart cpboot-daemon
+    restart ril-daemon

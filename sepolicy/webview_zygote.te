@@ -1,0 +1,2 @@
+# Inherited from zygote at fork
+allow webview_zygote zygote:unix_dgram_socket write;

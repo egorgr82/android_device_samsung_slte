@@ -1,0 +1,143 @@
+# Firmwares
+vendor/firmware/mfc_fw.bin
+vendor/firmware/setfile_6b2.bin
+vendor/firmware/setfile_8b1.bin
+
+# Florida audio firmwares
+etc/firmware/florida-dsp1-edac.bin
+etc/firmware/florida-dsp1-edac.wmfw
+etc/firmware/florida-dsp2-tx-nb.wmfw
+etc/firmware/florida-dsp2-tx-swb.wmfw
+etc/firmware/florida-dsp2-tx-wb.wmfw
+etc/firmware/florida-dsp3-ez2-control.wmfw
+etc/firmware/florida-dsp3-lpsd-control.bin
+etc/firmware/florida-dsp3-tx-nb.bin
+etc/firmware/florida-dsp3-tx-nb.wmfw
+etc/firmware/florida-dsp3-tx-swb.wmfw
+etc/firmware/florida-dsp3-tx-swb-conversation.bin
+etc/firmware/florida-dsp3-tx-swb-interview.bin
+etc/firmware/florida-dsp3-tx-wb.bin
+etc/firmware/florida-dsp3-tx-wb.wmfw
+etc/firmware/florida-dsp4-rx-anc-nb.bin
+etc/firmware/florida-dsp4-rx-anc-nb.wmfw
+etc/firmware/florida-dsp4-rx-anc-wb.bin
+etc/firmware/florida-dsp4-rx-anc-wb.wmfw
+
+# Wifi
+etc/wifi/bcmdhd_apsta.bin
+etc/wifi/bcmdhd_ibss.bin
+etc/wifi/bcmdhd_mfg.bin
+etc/wifi/bcmdhd_sta.bin
+etc/wifi/cred.conf
+etc/wifi/nvram_mfg.txt
+etc/wifi/nvram_mfg.txt_semco3rd
+etc/wifi/nvram_mfg.txt_wisol
+etc/wifi/nvram_net.txt
+etc/wifi/nvram_net.txt_semco3rd
+etc/wifi/nvram_net.txt_wisol
+
+# OMX
+lib/libExynosOMX_Core.so
+lib/libExynosOMX_Resourcemanager.so
+lib/omx/libOMX.Exynos.AVC.Encoder.so
+lib/omx/libOMX.Exynos.MPEG4.Decoder.so
+lib/omx/libOMX.Exynos.MPEG4.Encoder.so
+lib/omx/libOMX.Exynos.VP8.Decoder.so
+lib/omx/libOMX.Exynos.VP8.Encoder.so
+
+#Camera
+lib/hw/camera.universal5430.so
+lib/libexynoscamera.so
+lib/libsecnativefeature.so
+lib/libvdis.so
+lib/libhwjpeg.so
+
+# Sensors
+lib/hw/sensors.universal5430.so
+lib/libhr.so
+
+# Gps
+lib/hw/gps.default.so:lib/hw/gps.universal5430.so
+bin/gpsd
+lib/libwrappergps.so
+bin/gps.cer
+
+# RIL
+lib/libsec-ril.so
+bin/cbd
+
+# NFC
+lib/hw/nfc_nci.universal5430.so
+
+# Fingerprint
+
+# GPU
+vendor/lib/egl/libGLES_mali.so
+lib/hw/gralloc.exynos5.so:vendor/lib/hw/gralloc.exynos5.so
+
+# Widevine
+vendor/lib/mediadrm/libwvdrmengine.so
+
+# MobiCore
+app/FFFFFFFF000000000000000000000001.drbin
+app/mcRegistry/00060308060501020000000000000000.tlbin
+app/mcRegistry/02010000080300030000000000000000.tlbin
+app/mcRegistry/07010000000000000000000000000000.tlbin
+app/mcRegistry/07060000000000000000000000000000.tlbin
+app/mcRegistry/ffffffff000000000000000000000004.tlbin
+app/mcRegistry/ffffffff000000000000000000000005.tlbin
+app/mcRegistry/ffffffff000000000000000000000009.tlbin
+app/mcRegistry/ffffffff00000000000000000000000a.tlbin
+app/mcRegistry/ffffffff00000000000000000000000c.tlbin
+app/mcRegistry/ffffffff00000000000000000000000d.tlbin
+app/mcRegistry/ffffffff00000000000000000000000e.tlbin
+app/mcRegistry/ffffffff00000000000000000000000f.tlbin
+app/mcRegistry/ffffffff000000000000000000000011.tlbin
+app/mcRegistry/ffffffff000000000000000000000012.tlbin
+app/mcRegistry/ffffffff000000000000000000000013.tlbin
+app/mcRegistry/ffffffff000000000000000000000016.tlbin
+app/mcRegistry/ffffffff000000000000000000000017.tlbin
+app/mcRegistry/ffffffff000000000000000000000018.tlbin
+app/mcRegistry/ffffffffd00000000000000000000004.tlbin
+app/mcRegistry/ffffffffd0000000000000000000000a.tlbin
+app/mcRegistry/ffffffffd0000000000000000000000e.tlbin
+app/mcRegistry/ffffffffd00000000000000000000016.tlbin
+bin/mcDriverDaemon
+
+# Others
+etc/plmn_se13.bin
+
+# Alpha
+etc/firmware/florida-dsp4-dsm.wmfw
+vendor/firmware/seiren_fw_dram.bin
+vendor/firmware/seiren_fw_sram.bin
+vendor/lib/liblvverx_3.21.15.so
+vendor/lib/liblvvetx_3.21.15.so
+vendor/firmware/bcm4350_V0301.0634.hcd
+vendor/firmware/bcm4350_V0301.0636_wisol.hcd
+vendor/firmware/setfile_2p2_12m.bin
+vendor/lib/mediadrm/libdrmclearkeyplugin.so
+lib/omx/libOMX.Exynos.WMV.Decoder.so
+lib/omx/libOMX.Exynos.HEVC.Decoder.so
+vendor/lib/libmalicore.bc
+vendor/lib/libRSDriverArm.so
+lib/libmaet.so
+vendor/firmware/hevc_fw.bin
+vendor/firmware/fimc_is_fw2_2p2_12m.bin
+vendor/firmware/companion_2p2_12m_master_setfile.bin
+vendor/firmware/companion_2p2_12m_mode_setfile.bin
+vendor/firmware/companion_fw_2p2_12m_evt1.bin
+app/mcRegistry/ffffffff00000000000000000000000b.tlbin
+etc/sec_s3fwrn5_rfreg.bin
+vendor/firmware/sec_s3fwrn5_firmware.bin
+bin/exyrngd
+lib/libinvensense_hal.so
+lib/libmllite.so
+lib/libmplmpu.so
+lib/libyasalgo.so
+etc/wifi/nvram_mfg.txt_a0
+etc/wifi/nvram_mfg.txt_muratafem1
+etc/wifi/nvram_mfg.txt_semco
+etc/wifi/nvram_net.txt_a0
+etc/wifi/nvram_net.txt_muratafem1
+etc/wifi/nvram_net.txt_semco

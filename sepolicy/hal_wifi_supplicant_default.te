@@ -1,0 +1,6 @@
+allow hal_wifi_supplicant_default wifi_data_file:file open;
+allow hal_wifi_supplicant_default wifi_efs_file:dir search;
+allow hal_wifi_supplicant_default wifi_efs_file:file { open read write };
+allow hal_wifi_supplicant_default efs_file:dir search;
+# /data/.wifiver.info, written by the bcmdhd driver
+allow hal_wifi_supplicant_default wifi_data_file:file r_file_perms;

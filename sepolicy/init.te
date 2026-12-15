@@ -1,0 +1,68 @@
+# read/chown mDNIE symlinks
+allow init sysfs_mdnie_writable:lnk_file { read setattr };
+
+# /dev/block/mmcblk0p[0-9]
+allow init emmcblk_device:blk_file rw_file_perms;
+
+# /data
+allow init sdcardd_exec:file r_file_perms;
+
+# panel
+allow init sysfs_writable:lnk_file read;
+
+# sdcard
+allow init tmpfs:lnk_file create;
+
+# LD_SHIM_LIBS
+allow init gpsd:process { noatsecure };
+allow init mediaserver:process { noatsecure };
+
+# Debugfs
+allow init debugfs:dir mounton;
+allow init debugfs:file write;
+
+# denied { setattr relabelto } name="rear_camfw"
+allow init sysfs_camera:file { relabelto setattr };
+allow init sysfs_camera:lnk_file { read relabelto };
+allow init camera_device:dir relabelto;
+
+#rild-cas
+allow init socket_device:sock_file { create setattr unlink write };
+
+allow init servicemanager:binder { call transfer };
+allow init wifi_efs_file:file getattr;
+allow init batch_io_device:chr_file setattr;
+
+# chown/chmod/write from the device init scripts
+allow init { sysfs_sec_key sysfs_fingerprint sysfs_gps }:file { setattr w_file_perms };
+allow init { sysfs_bluetooth_writable sysfs_input_file sysfs_multipdp_writable }:file setattr;
+allow init sysfs_devices_system_cpu:file w_file_perms;
+allow init proc_vm_tuning:file w_file_perms;
+allow init proc_avc_msg:file setattr;
+allow init sysfs_mmc_queue:file { setattr w_file_perms };
+allow init sysfs_batteryinfo:file setattr;
+allow init proc_reset_reason:file setattr;
+allow init sysfs_input_booster:file { setattr w_file_perms };
+
+# The Samsung rc files chown/chmod dozens of unlabeled sysfs nodes
+# (sec_ir, touchkey, lights, input booster...). In enforcing mode each one
+# failed silently and left the node root-owned for the HALs. Pie forbids
+# init to open unlabeled sysfs, so only setattr here; nodes it writes get
+# their own label (rps_cpus: sysfs_net via genfs_contexts).
+allow init sysfs:file setattr;
+allow init sysfs_net:file { setattr w_file_perms };
+
+# Group access to the modem NV files (init.baseband.rc), so that root rild/cbd
+# in group radio no longer need dac_override
+allow init { efs_file bin_nv_data_efs_file }:file { getattr setattr };
+allow init sysfs_ir:file { setattr w_file_perms };
+# chown root radio /sys/devices/15510000.usb/ehci_power (init.baseband.rc)
+allow init sysfs_usb_power_writable:file setattr;
+# chown/chmod /sys/power/ipa/* (init.universal5430.rc), now labelled sysfs_power
+allow init sysfs_power:file setattr;
+# chown/chmod the bcmdhd firmware_path for the Wi-Fi HAL (init.wifi.rc)
+allow init sysfs_wlan_fwpath:file setattr;
+
+# webview_flags service (init.universal5430.rc) writes the WebView
+# command line in /data/local/tmp as the shell domain
+allow init shell:process transition;

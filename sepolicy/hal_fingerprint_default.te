@@ -1,0 +1,9 @@
+# fingerprint.universal5430 talks to com.validity.fingerprint (ValidityService)
+# through its abstract sockets "validityservice" and "validityservice_callback"
+allow hal_fingerprint_default system_app:unix_stream_socket { connectto read write getopt setopt };
+
+# Without ro.product.first_api_level FingerprintService passes the legacy
+# /data/system/users/<id>/fpdata as the template path; setActiveGroup needs
+# to write there.
+allow hal_fingerprint_default fingerprintd_data_file:dir rw_dir_perms;
+allow hal_fingerprint_default fingerprintd_data_file:file create_file_perms;

@@ -1,0 +1,15 @@
+cc_binary {
+    name: "vendor.lineage.power@1.0-service.slte",
+    defaults: ["hidl_defaults"],
+    relative_install_path: "hw",
+    vendor: true,
+    init_rc: ["vendor.lineage.power@1.0-service.slte.rc"],
+    srcs: ["service.cpp"],
+    shared_libs: [
+        "libhidlbase",
+        "libhidltransport",
+        "liblog",
+        "libutils",
+        "vendor.lineage.power@1.0",
+    ],
+}

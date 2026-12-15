@@ -1,0 +1,29 @@
+genfscon debugfs /asoc u:object_r:debugfs_asoc:s0
+
+# Battery and charger: read by healthd and the health HAL
+genfscon sysfs /devices/battery.29/power_supply u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/12e10000.hsi2c/i2c-1/1-0066/max77804-charger/power_supply u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/i2c.28/i2c-7/7-0036/power_supply u:object_r:sysfs_batteryinfo:s0
+# eMMC statistics for storaged
+genfscon sysfs /devices/15540000.dwmmc0/mmc_host/mmc0/mmc0:0001/block/mmcblk0/stat u:object_r:sysfs_disk_stat:s0
+# Display vsync, read by surfaceflinger
+genfscon sysfs /devices/14400000.fimd_fb/vsync u:object_r:sysfs_fimd:s0
+# Set up by init.universal5430.rc
+genfscon sysfs /devices/virtual/sec/sec_key u:object_r:sysfs_sec_key:s0
+genfscon sysfs /devices/virtual/fingerprint/fingerprint u:object_r:sysfs_fingerprint:s0
+genfscon proc /sys/vm/swappiness u:object_r:proc_vm_tuning:s0
+genfscon proc /avc_msg u:object_r:proc_avc_msg:s0
+genfscon sysfs /devices/14400000.fimd_fb/psr_info u:object_r:sysfs_fimd:s0
+genfscon sysfs /devices/15540000.dwmmc0/mmc_host/mmc0/mmc0:0001/block/mmcblk0/queue u:object_r:sysfs_mmc_queue:s0
+genfscon proc /sys/vm/lowmem_reserve_ratio u:object_r:proc_vm_tuning:s0
+genfscon proc /reset_reason u:object_r:proc_reset_reason:s0
+# rmnet and other virtual interfaces (netd sets the MTU)
+genfscon sysfs /devices/virtual/net u:object_r:sysfs_net:s0
+genfscon sysfs /devices/virtual/input_booster u:object_r:sysfs_input_booster:s0
+genfscon sysfs /devices/virtual/sec/sec_ir u:object_r:sysfs_ir:s0
+genfscon sysfs /devices/13400000.pinctrl/gpio/gpio16 u:object_r:sysfs_gps:s0
+genfscon sysfs /devices/12210000.dwmmc1/mmc_host/mmc1/mmc1:0001/mmc1:0001:2/net u:object_r:sysfs_net:s0
+genfscon sysfs /power/ipa u:object_r:sysfs_power:s0
+genfscon sysfs /devices/11800000.mali/dvfs_min_lock u:object_r:sysfs_power:s0
+genfscon sysfs /kernel/hmp u:object_r:sysfs_power:s0
+genfscon sysfs /module/dhd/parameters/firmware_path u:object_r:sysfs_wlan_fwpath:s0

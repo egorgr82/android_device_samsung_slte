@@ -1,0 +1,6 @@
+dontaudit domain rootfs:chr_file { read write };
+
+# The Lineage linker checks every TARGET_LD_SHIM_LIBS path when a process
+# starts; /system/bin/gpsd is gpsd_exec, which other domains may not stat.
+# The shim only matters for gpsd itself.
+dontaudit domain gpsd_exec:file getattr;

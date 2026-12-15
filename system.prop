@@ -1,0 +1,45 @@
+#
+# system.prop for slte
+#
+
+# Grapics
+ro.bq.gpu_to_cpu_unsupported=1
+
+# Open GL
+ro.opengles.version=196609
+
+# Lcd density
+ro.sf.lcd_density=320
+
+# Randomly from stock
+ro.ril.gprsclass=10
+ro.ril.hsxpa=1
+ro.sec.fle.encryption=true
+ro.secwvk=220
+
+# Ril
+rild.libpath=/system/lib/libsec-ril.so
+rild.libargs=-d /dev/ttyS0
+ro.telephony.ril_class=SamsungExynosRIL
+ro.ril.telephony.mqanelements=6
+ro.telephony.default_network=9
+telephony.lteOnCdmaDevice=0
+telephony.lteOnGsmDevice=1
+
+# Camera Hacks
+camera2.portability.force_api=1
+media.stagefright.legacyencoder=true
+media.stagefright.less-secure=true
+
+# Wifi
+wlan.wfd.hdcp=disable
+
+# Audio
+audio_hal.force_voice_config=wide
+persist.bluetooth.disableabsvol=false
+
+# Sdcardfs
+ro.sys.sdcardfs=false
+
+# Updater: release list of the unofficial slte builds (one JSON per branch;
+# zips in the GitHub releases of the same repository)
