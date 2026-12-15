@@ -1,0 +1,14 @@
+on property:sys.boot_completed=1
+    chown system system /sys/class/sec/sec_touchkey/flip_mode
+    chmod 0664 /sys/class/sec/sec_touchkey/flip_mode
+    chown system system /sys/class/sec/tsp/cmd
+    chmod 0664 /sys/class/sec/tsp/cmd
+    start sviewd
+
+service sviewd /system/bin/sviewd
+    class late_start
+    user root
+    group root system input
+    socket sviewd stream 0666 system system
+    seclabel u:r:su:s0
+    disabled

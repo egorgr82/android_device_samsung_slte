@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">S View</string>
+    <string name="theme_btn">Wallpaper</string>
+    <string name="btn_torch">Flashlight</string>
+    <string name="btn_camera">Camera</string>
+    <string name="btn_apps">Apps</string>
+    <string name="btn_wifi">Wi-Fi</string>
+    <string name="btn_bt">BT</string>
+    <string name="sound_normal">Sound</string>
+    <string name="sound_vibrate">Vibrate</string>
+    <string name="sound_silent">Silent</string>
+    <string name="media_default_title">Media player</string>
+    <string name="media_default_artist">Tap Play to start</string>
+    <string name="media_playing">Playing</string>
+    <string name="notif_title">Notifications</string>
+    <string name="notif_clear">Clear</string>
+    <string name="notif_empty">No new notifications</string>
+    <string name="notif_no_access">Notification access required.\nEnable S View in Settings → Special access → Notification access.</string>
+    <string name="notif_count">Notifications: %d</string>
+    <string name="btn_back">← Back</string>
+    <string name="cam_snap">Capturing…</string>
+    <string name="cam_saved">Saved: %s</string>
+    <string name="cam_err_shot">Capture error</string>
+    <string name="cam_err_save">Save error: %s</string>
+    <string name="cam_unavailable">Camera unavailable:\n%s</string>
+    <string name="err_write_settings">WRITE_SETTINGS permission needed</string>
+    <string name="err_open_app">Cannot open app</string>
+</resources>

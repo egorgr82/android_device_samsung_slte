@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">S View</string>
+    <string name="theme_btn">Обои</string>
+    <string name="btn_torch">Фонарик</string>
+    <string name="btn_camera">Камера</string>
+    <string name="btn_apps">Приложения</string>
+    <string name="btn_wifi">Wi-Fi</string>
+    <string name="btn_bt">BT</string>
+    <string name="sound_normal">Звук</string>
+    <string name="sound_vibrate">Вибро</string>
+    <string name="sound_silent">Без зв.</string>
+    <string name="media_default_title">Медиаплеер</string>
+    <string name="media_default_artist">Нажми Play для воспроизведения</string>
+    <string name="media_playing">Воспроизведение</string>
+    <string name="notif_title">Уведомления</string>
+    <string name="notif_clear">Очистить</string>
+    <string name="notif_empty">Новых уведомлений нет</string>
+    <string name="notif_no_access">Нет доступа к уведомлениям.\nВключи S View в Настройки → Спец. доступ → Доступ к уведомлениям.</string>
+    <string name="notif_count">Уведомлений: %d</string>
+    <string name="btn_back">← Назад</string>
+    <string name="cam_snap">Снимок…</string>
+    <string name="cam_saved">Сохранено: %s</string>
+    <string name="cam_err_shot">Ошибка съёмки</string>
+    <string name="cam_err_save">Ошибка: %s</string>
+    <string name="cam_unavailable">Камера недоступна:\n%s</string>
+    <string name="err_write_settings">Нужно право WRITE_SETTINGS</string>
+    <string name="err_open_app">Не удалось открыть</string>
+</resources>
