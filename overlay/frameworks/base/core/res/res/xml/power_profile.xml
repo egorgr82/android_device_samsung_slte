@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <device name="Android">
     <item name="none">0</item>
-    <item name="screen.on">51</item>
-    <item name="screen.full">197</item>
+    <item name="screen.on">100</item>
+    <item name="screen.full">280</item>
     <item name="bluetooth.on">2</item>
     <item name="bluetooth.active">145</item>
     <item name="wifi.on">4</item>
     <item name="wifi.scan">171</item>
     <item name="wifi.active">240</item>
-    <item name="gps.on">4</item>
+    <item name="gps.on">55</item>
     <item name="dsp.audio">63</item>
     <item name="dsp.video">248</item>
     <item name="radio.active">250</item>
@@ -74,7 +74,7 @@
     <item name="cpu.idle">2.87</item>
     <item name="wakeup.power">0.15</item>
     <item name="cpu.awake">20.3</item>
-    <item name="battery.capacity">2800</item>
+    <item name="battery.capacity">1860</item>
     <array name="wifi.batchedscan">
         <value>.0002</value>
         <value>.002</value>
