@@ -307,3 +307,5 @@ PRODUCT_COPY_FILES += device/samsung/slte/vendor_init/campermfix.rc:system/etc/i
 PRODUCT_PACKAGES += \
     sviewd \
     SView
+
+PRODUCT_COPY_FILES += device/samsung/slte/permissions/privapp-permissions-sview.xml:system/etc/permissions/privapp-permissions-sview.xml
