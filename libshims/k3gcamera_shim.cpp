@@ -77,3 +77,42 @@ extern "C" int _ZN7android19GraphicBufferMapper4lockEPK13native_handleiRKNS_4Rec
     static lock_fn real = (lock_fn)dlsym(RTLD_DEFAULT, "_ZN7android19GraphicBufferMapper4lockEPK13native_handlejRKNS_4RectEPPv");
     return real ? real(thiz, handle, (unsigned int)usage, rect, vaddr) : -22;
 }
+
+#include <stddef.h>
+
+/*
+ * libvdis.so (video stabilization) calls ASensorManager from libandroid.so,
+ * which inside android.hardware.camera.provider@2.4-service connects to
+ * /dev/vndbinder and hangs forever waiting for sensorservice.
+ */
+extern "C" void *ASensorManager_getInstance(void) {
+    return reinterpret_cast<void *>(1);
+}
+
+extern "C" void *ASensorManager_getDefaultSensor(void * /* manager */, int /* type */) {
+    return nullptr;
+}
+
+extern "C" void *ASensorManager_createEventQueue(void * /* manager */, void * /* looper */,
+                                                 int /* ident */, void * /* callback */,
+                                                 void * /* data */) {
+    return nullptr;
+}
+
+extern "C" int ASensorManager_destroyEventQueue(void * /* manager */, void * /* queue */) {
+    return 0;
+}
+
+extern "C" int ASensorEventQueue_enableSensor(void * /* queue */, void * /* sensor */) {
+    return -1;
+}
+
+extern "C" int ASensorEventQueue_setEventRate(void * /* queue */, void * /* sensor */,
+                                              int32_t /* usec */) {
+    return -1;
+}
+
+extern "C" ssize_t ASensorEventQueue_getEvents(void * /* queue */, void * /* events */,
+                                               size_t /* count */) {
+    return 0;
+}

@@ -479,6 +479,7 @@ public class SViewActivity extends Activity {
                             Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL);
                     Settings.System.putInt(getContentResolver(),
                             Settings.System.SCREEN_BRIGHTNESS, Math.max(10, progress));
+                    applyWindowBrightness();
                 }
             }
             @Override public void onStartTrackingTouch(SeekBar seekBar) {}
@@ -1131,9 +1132,27 @@ public class SViewActivity extends Activity {
         return ov;
     }
 
+    private void applyWindowBrightness() {
+        try {
+            int mode = Settings.System.getInt(getContentResolver(),
+                    Settings.System.SCREEN_BRIGHTNESS_MODE,
+                    Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL);
+            WindowManager.LayoutParams lp = getWindow().getAttributes();
+            if (mode == Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC) {
+                int cur = Settings.System.getInt(getContentResolver(),
+                        Settings.System.SCREEN_BRIGHTNESS, 128);
+                lp.screenBrightness = Math.max(cur / 255f, 0.35f);
+            } else {
+                lp.screenBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE;
+            }
+            getWindow().setAttributes(lp);
+        } catch (Throwable ignored) {}
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
+        applyWindowBrightness();
         mOverscanRequested = false;
         sendDaemonCmd("OVERSCAN_OFF", () -> {
             if (mOuterFrame != null) mOuterFrame.requestApplyInsets();

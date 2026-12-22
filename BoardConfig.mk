@@ -190,7 +190,7 @@ BOARD_SECCOMP_POLICY += device/samsung/slte/seccomp
 
 # Shims
 TARGET_LD_SHIM_LIBS := \
-    /system/vendor/lib/egl/libGLES_mali.so|libk3gshim.so:/system/lib/libsec-ril.so|libk3gshim.so:/system/lib/libexynoscamera.so|libk3gcamera_shim.so:/system/bin/gpsd|libk3ggps_shim.so:/system/lib/omx/libOMX.Exynos.AVC.Encoder.so|libk3gcamera_shim.so:/system/lib/omx/libOMX.Exynos.AVC.Decoder.so|libk3gcamera_shim.so:/system/lib/omx/libOMX.Exynos.MPEG4.Encoder.so|libk3gcamera_shim.so:/system/lib/omx/libOMX.Exynos.MPEG4.Decoder.so|libk3gcamera_shim.so
+    /system/vendor/lib/egl/libGLES_mali.so|libk3gshim.so:/system/lib/libsec-ril.so|libk3gshim.so:/system/lib/libexynoscamera.so|libk3gcamera_shim.so:/system/bin/gpsd|libk3ggps_shim.so:/system/lib/omx/libOMX.Exynos.AVC.Encoder.so|libk3gcamera_shim.so:/system/lib/omx/libOMX.Exynos.AVC.Decoder.so|libk3gcamera_shim.so:/system/lib/omx/libOMX.Exynos.MPEG4.Encoder.so|libk3gcamera_shim.so:/system/lib/omx/libOMX.Exynos.MPEG4.Decoder.so|libk3gcamera_shim.so:/system/lib/libvdis.so|libk3gcamera_shim.so
 
 # Dexpreopt
 # userdebug only preopts the boot image and system_server by default

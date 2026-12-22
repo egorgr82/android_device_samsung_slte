@@ -172,8 +172,10 @@ static void apply_state(int state)
         fflush(stdout);
         write_sysfs(FLIP_MODE_PATH, "1\n");
         write_sysfs(TSP_CMD_PATH, "clear_cover_mode,3,1\n");
-        char *ch[] = {"/system/bin/cmd", "package", "set-home-activity", "com.slte.sview/.SViewActivity", NULL};
+        char *ce[] = {"/system/bin/cmd", "package", "enable", "com.slte.sview/.SViewHome", NULL};
+        char *ch[] = {"/system/bin/cmd", "package", "set-home-activity", "com.slte.sview/.SViewHome", NULL};
         char *c[] = {"/system/bin/cmd", "activity", "start", "--activity-no-animation", "-n", "com.slte.sview/.SViewActivity", NULL};
+        run_exec(ce, 1);
         run_exec(ch, 1);
         run_exec(c, 1);
     } else if (state == 1) {
@@ -182,7 +184,9 @@ static void apply_state(int state)
         write_sysfs(FLIP_MODE_PATH, "0\n");
         write_sysfs(TSP_CMD_PATH, "clear_cover_mode,0\n");
         char *ch[] = {"/system/bin/cmd", "package", "set-home-activity", "com.android.launcher3/.lineage.LineageLauncher", NULL};
+        char *cd[] = {"/system/bin/cmd", "package", "disable", "com.slte.sview/.SViewHome", NULL};
         run_exec(ch, 1);
+        run_exec(cd, 1);
         pthread_mutex_lock(&g_lock);
         set_overscan_mode(0);
         pthread_mutex_unlock(&g_lock);
@@ -232,13 +236,24 @@ int main(void)
     }
     pthread_create(&sid, NULL, socket_thread, NULL);
 
+    char *gp[] = {
+        "/system/bin/sh", "-c",
+        "pm grant com.slte.sview android.permission.CAMERA; "
+        "pm grant com.slte.sview android.permission.READ_EXTERNAL_STORAGE; "
+        "pm grant com.slte.sview android.permission.WRITE_EXTERNAL_STORAGE",
+        NULL
+    };
+    run_exec(gp, 0);
+
     int init_state = read_initial_state();
     if (init_state == 0) {
         set_desired_state(0);
     } else if (init_state == 1) {
         pthread_mutex_lock(&g_lock);
         char *ch[] = {"/system/bin/cmd", "package", "set-home-activity", "com.android.launcher3/.lineage.LineageLauncher", NULL};
+        char *cd[] = {"/system/bin/cmd", "package", "disable", "com.slte.sview/.SViewHome", NULL};
         run_exec(ch, 1);
+        run_exec(cd, 1);
         set_overscan_mode(0);
         g_desired_state = 1;
         g_applied_state = 1;
