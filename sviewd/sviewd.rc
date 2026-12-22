@@ -10,5 +10,4 @@ service sviewd /system/bin/sviewd
     user root
     group root system input
     socket sviewd stream 0666 system system
-    seclabel u:r:su:s0
     disabled

@@ -57,3 +57,5 @@ allow system_server sysfs_ir:file rw_file_perms;
 # performance profile
 allow system_server sysfs_input_booster:dir search;
 allow system_server sysfs_input_booster:file rw_file_perms;
+
+allow system_server sviewd:fd use;

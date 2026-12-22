@@ -66,3 +66,11 @@ allow init sysfs_wlan_fwpath:file setattr;
 # webview_flags service (init.universal5430.rc) writes the WebView
 # command line in /data/local/tmp as the shell domain
 allow init shell:process transition;
+allow init sysfs_sensors:file setattr;
+
+allow init proc_filesystems:file getattr;
+
+allow init sysfs_flip:file setattr;
+
+allow init sysfs_tsp:file setattr;
+allow init sysfs_mipi_writable:file setattr;

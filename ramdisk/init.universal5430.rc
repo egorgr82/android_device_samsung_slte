@@ -517,6 +517,7 @@ on property:ro.bootmode=charger
 # /data/local/tmp, so the shell domain writes it, as adb shell would, and
 # makes it readable for apps (init services create files 0600).
 service webview_flags /system/bin/sh -c "echo '_ --disable-gpu-rasterization' > /data/local/tmp/webview-command-line; chmod 644 /data/local/tmp/webview-command-line"
+seclabel u:r:shell:s0
     user shell
     group shell
     seclabel u:r:shell:s0

@@ -38,3 +38,11 @@ type sec_efs_file, file_type;
 type sysfs_input_booster, fs_type, sysfs_type;
 type sysfs_ir, fs_type, sysfs_type;
 type sysfs_gps, fs_type, sysfs_type;
+type sysfs_sensors, fs_type, sysfs_type;
+
+type sensors_data_file, file_type, data_file_type, core_data_file_type;
+
+type sysfs_flip, fs_type, sysfs_type;
+
+type sviewd_socket, file_type, mlstrustedobject;
+type sysfs_tsp, fs_type, sysfs_type;

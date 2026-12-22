@@ -5,6 +5,8 @@ on init
     symlink /sys/devices/15510000.usb/ehci_power /dev/ehci_power
     # written by cbd as uid radio (it used dac_override, a neverallow on Pie)
     chown root radio /sys/devices/15510000.usb/ehci_power
+    chown root radio /sys/devices/10f24000.mipi-lli/lli_control
+    chmod 0660 /sys/devices/10f24000.mipi-lli/lli_control
     symlink /sys/devices/10f24000.mipi-lli /dev/mipi-lli
 
 on fs
@@ -15,6 +17,7 @@ on fs
     chmod 0770 /efs/nv_data.bin
     chmod 0770 /efs/nv_data.bin.md5
     chmod 0660 /efs/.nv_state
+    chmod 0660 /efs/nv.log
 
     chown radio radio /sys/devices/virtual/misc/multipdp/waketime
     chmod 0660 /sys/devices/virtual/misc/umts_dm0/dm_state

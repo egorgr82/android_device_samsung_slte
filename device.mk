@@ -301,7 +301,6 @@ $(call inherit-product, vendor/samsung/slte/slte-vendor.mk)
 PRODUCT_PACKAGES += libOMX.Exynos.AVC.Decoder
 
 PRODUCT_COPY_FILES += device/samsung/slte/vendor_init/bt-tty.rc:system/vendor/etc/init/bt-tty.rc
-PRODUCT_COPY_FILES += device/samsung/slte/vendor_init/campermfix.rc:system/etc/init/campermfix.rc
 
 # S-View Cover
 PRODUCT_PACKAGES += \

@@ -1,0 +1,20 @@
+type sviewd, domain, mlstrustedsubject;
+type sviewd_exec, exec_type, file_type;
+init_daemon_domain(sviewd)
+
+binder_use(sviewd)
+binder_call(sviewd, system_server)
+allow sviewd sysfs_sec_key:dir search;
+allow sviewd sysfs_sec_key:file r_file_perms;
+allow sviewd sysfs_flip:file rw_file_perms;
+allow sviewd { activity_service input_service package_service window_service settings_service }:service_manager find;
+allow sviewd { shell_exec zygote_exec }:file rx_file_perms;
+allow sviewd sysfs_tsp:file rw_file_perms;
+allow sviewd input_device:dir r_dir_perms;
+allow sviewd input_device:chr_file r_file_perms;
+binder_call(system_server, sviewd)
+allow sviewd system_file:dir r_dir_perms;
+allow sviewd system_file:file rx_file_perms;
+allow sviewd dalvikcache_data_file:dir r_dir_perms;
+allow sviewd dalvikcache_data_file:file r_file_perms;
+allow sviewd dalvikcache_data_file:lnk_file r_file_perms;

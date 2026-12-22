@@ -20,3 +20,6 @@ allow mediaserver cameraproxy_service:service_manager find;
 allow mediaserver system_data_file:sock_file write;
 
 allow mediaserver debugfs_trace_marker:file { open write };
+
+binder_call(mediaserver, hal_camera_default)
+allow mediaserver hal_lineage_camera_motor_hwservice:hwservice_manager find;

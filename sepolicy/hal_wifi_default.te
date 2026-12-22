@@ -2,3 +2,5 @@
 # and searches /efs. Neither is needed; /efs holds the IMEI, keep it closed.
 dontaudit hal_wifi_default wifi_data_file:file read;
 dontaudit hal_wifi_default efs_file:dir search;
+
+allow hal_wifi_default { wifi_data_file wifi_efs_file }:file r_file_perms;

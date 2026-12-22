@@ -1,0 +1,6 @@
+
+binder_call(hal_camera_default, mediaserver)
+vndbinder_use(hal_camera_default)
+hal_client_domain(hal_camera_default, hal_graphics_allocator)
+
+allow hal_camera_default sysfs_camera:file r_file_perms;
