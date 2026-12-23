@@ -74,3 +74,4 @@ allow init sysfs_flip:file setattr;
 
 allow init sysfs_tsp:file setattr;
 allow init sysfs_mipi_writable:file setattr;
+allow init radio_data_file:dir setattr;

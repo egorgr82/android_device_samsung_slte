@@ -697,13 +697,12 @@ static void adev_enter_call(struct audio_device *adev)
 
         adev->in_call = true;
 
-        do_select_devices(adev);
-
-        start_voice_call(adev);
         set_call_audio_path(adev);
         set_call_volume(adev);
-
         ril_set_call_clock_sync(&adev->ril, SOUND_CLOCK_START);
+
+        do_select_devices(adev);
+        start_voice_call(adev);
     }
 }
 

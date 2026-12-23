@@ -33,6 +33,7 @@ include $(BUILD_SHARED_LIBRARY)
 include $(CLEAR_VARS)
 
 LOCAL_SRC_FILES := k3gril_preload.c
+LOCAL_SHARED_LIBRARIES := libdl
 LOCAL_MODULE := libk3gril_preload
 LOCAL_MODULE_TAGS := optional
 LOCAL_CFLAGS := -Wall -Werror

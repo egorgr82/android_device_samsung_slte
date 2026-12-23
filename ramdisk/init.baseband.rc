@@ -73,3 +73,9 @@ on post-fs-data
     # restart RIL <--> modem stack to account for new locations
     restart cpboot-daemon
     restart ril-daemon
+    chmod 0750 /data/data/com.android.providers.telephony
+    chmod 0750 /data/user_de/0/com.android.providers.telephony
+
+on property:sys.boot_completed=1
+    chmod 0750 /data/data/com.android.providers.telephony
+    chmod 0750 /data/user_de/0/com.android.providers.telephony
